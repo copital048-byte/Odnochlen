@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Одночлен — алгебра</title>
+<meta name="claude:search" content="Анимированная презентация по алгебре на тему «Одночлен». Слайды про определение, стандартный вид, степень, умножение и возведение в степень, затем мини-тест. Минималистичный дизайн с объёмным кубом и выбором цвета фона.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#d92f7a;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:#fff;font:500 clamp(16px,2vw,20px)/1.55 Manrope,system-ui,sans-serif;display:flex;flex-direction:column;padding:16px;gap:8px;transition:background .5s}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+button{font:700 14px Manrope,system-ui,sans-serif;color:#fff;background:#0002;border:0;border-radius:99px;padding:9px 16px;cursor:pointer;transition:background .2s,transform .15s}
+button:hover{background:#0004;transform:translateY(-2px)}button:active{transform:scale(.95)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button.on,#next{background:#fff;color:#1b1b1f}
+main{flex:1;min-height:0;overflow:auto;display:flex;text-align:center}
+section{display:none;margin:auto;width:100%;max-width:760px}
+section.on{display:block;animation:in .5s}
+section.hero{max-width:none}
+h1{font-size:14.5vw;font-weight:800;line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+#cube{display:block;width:100%;height:46vh;margin-top:-8vw;position:relative;touch-action:pan-y}
+h2{font-size:clamp(30px,6vw,60px);font-weight:800;line-height:1.1;margin-bottom:20px}
+.f{font-weight:800;font-size:1.9em;margin:22px 0}
+sup{font-size:.6em;line-height:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+#msg{min-height:3em;margin-top:14px;font-weight:700}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#sw{display:flex;gap:10px}#sw button{width:30px;height:30px;padding:0;border:2px solid #fff;background:var(--c)}
+.shake{animation:shake .4s}
+body{--c1:#ff9a5a;--c2:#7b3ff2;--c3:#3a1c8f;--c4:#ff4f6d;background:radial-gradient(at 0 0,var(--c1),transparent 55%),radial-gradient(at 100% 0,var(--c2),transparent 55%),radial-gradient(at 0 100%,var(--c3),transparent 55%),radial-gradient(at 100% 100%,var(--c4),transparent 55%),var(--bg) fixed}
+button{backdrop-filter:blur(12px);background:#ffffff24;box-shadow:inset 0 0 0 1px #fff4}
+button.on,#next{box-shadow:0 8px 24px #0003}
+h1{text-shadow:0 10px 40px #0003}
+.f{background:#ffffff1c;box-shadow:inset 0 0 0 1px #fff4,0 12px 32px #0002;border-radius:22px;padding:14px 26px;width:fit-content;max-width:100%;margin-inline:auto}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="menu" aria-label="Разделы"></nav>
+<main>
+<section data-t="Старт" class="hero">
+<h1>Одночлен</h1>
+<canvas id="cube" role="img" aria-label="Объёмный куб со стороной a"></canvas>
+<p>Алгебра, 7 класс. Объём куба со стороной a равен a<sup>3</sup>.</p>
+</section>
+<section data-t="Что это">
+<h2>Что такое одночлен?</h2>
+<p>Это произведение чисел, переменных и их натуральных степеней. Отдельное число или переменная — тоже одночлен.</p>
+<p class="f">7x &nbsp; −3ab<sup>2</sup> &nbsp; y &nbsp; 12</p>
+<p>Не одночлены: <b>a + b</b>, <b>x − 1</b>, <b>5 : y</b></p>
+</section>
+<section data-t="Стандартный вид">
+<h2>Стандартный вид</h2>
+<p>Один числовой множитель стоит на первом месте, а каждая переменная записана только один раз.</p>
+<p class="f" id="ex">3a · 2b · a<sup>2</sup></p>
+<button id="simp">Упростить</button>
+</section>
+<section data-t="Степень">
+<h2>Коэффициент и степень</h2>
+<p class="f">−4x<sup>3</sup>y<sup>2</sup>z</p>
+<p><b>Коэффициент</b> — числовой множитель: −4.</p>
+<p><b>Степень одночлена</b> — сумма показателей всех переменных: 3 + 2 + 1 = 6.</p>
+<p>Степень числа, не равного нулю, равна 0.</p>
+</section>
+<section data-t="Умножение">
+<h2>Умножение одночленов</h2>
+<p>Коэффициенты перемножаем, а показатели одинаковых переменных складываем.</p>
+<p class="f">2x<sup>2</sup>y · 5x<sup>3</sup>y<sup>4</sup> = 10x<sup>5</sup>y<sup>5</sup></p>
+</section>
+<section data-t="В степень">
+<h2>Возведение в степень</h2>
+<p>Возводим в степень каждый множитель, а показатели перемножаем.</p>
+<p class="f">(−3a<sup>2</sup>b)<sup>3</sup> = −27a<sup>6</sup>b<sup>3</sup></p>
+</section>
+<section data-t="Тест">
+<h2 id="q"></h2>
+<div class="row" id="ans"></div>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<footer><div id="sw"></div><nav><button id="prev">Назад</button><button id="next">Дальше</button></nav></footer>
+<script>
+const $=s=>document.querySelector(s),slides=[...document.querySelectorAll('section')];
+let cur=0;
+function btn(box,text,i,fn){const b=document.createElement('button');b.innerHTML=text;b.onclick=fn;box.append(b)}
+function go(n){cur=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('on',i==cur));[...$('#menu').children].forEach((b,i)=>b.classList.toggle('on',i==cur))}
+slides.forEach((s,i)=>btn($('#menu'),s.dataset.t,i,()=>go(i)));
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+$('#simp').onclick=()=>$('#ex').innerHTML='3a · 2b · a<sup>2</sup> = 6a<sup>3</sup>b';
+const quiz=[['Что является одночленом?',['4xy','x + 4','a − b'],0],['Степень одночлена 2a<sup>3</sup>b<sup>4</sup>?',['12','7','2'],1],['3x<sup>2</sup> · 4x<sup>5</sup> = ?',['7x<sup>7</sup>','12x<sup>10</sup>','12x<sup>7</sup>'],2],['(2y<sup>3</sup>)<sup>2</sup> = ?',['4y<sup>6</sup>','2y<sup>6</sup>','4y<sup>5</sup>'],0]];
+let n=0,score=0,first=true,lock=false;
+function ask(){const [q,a,r]=quiz[n];$('#q').innerHTML=q;$('#ans').innerHTML='';$('#msg').textContent='';first=true;lock=false;
+a.forEach((t,i)=>btn($('#ans'),t,i,e=>{if(lock)return;const b=e.currentTarget;
+if(i!=r){first=false;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#msg').textContent='Пока неверно, попробуйте ещё.';return}
+lock=true;if(first)score++;b.classList.add('on');$('#msg').textContent='Верно!';
+setTimeout(()=>{if(++n<quiz.length)return ask();$('#q').textContent=`С первой попытки: ${score} из ${quiz.length}`;$('#ans').innerHTML='';$('#msg').textContent='';btn($('#ans'),'Пройти снова',3,()=>{n=score=0;ask()})},900)}))}
+ask();go(0);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+let mat;
+const themes=[['Малина','#d92f7a','#ffd1e3','#ff9a5a','#7b3ff2','#3a1c8f','#ff4f6d'],['Синий','#2148c0','#a9c4ff','#20c6d9','#8a3ffc','#0b1d66','#e0479e'],['Изумруд','#0f7a5c','#b5f0d8','#b7d94c','#1597b8','#063b46','#2fbf71'],['Графит','#26272c','#e6e6ea','#5b5f97','#b8577e','#101014','#3f7d7a']];
+themes.forEach(([name,bg,c,...k])=>{const b=document.createElement('button');b.style.setProperty('--c',bg);b.setAttribute('aria-label',name);b.onclick=()=>{document.body.style.setProperty('--bg',bg);k.forEach((v,i)=>document.body.style.setProperty('--c'+(i+1),v));if(mat)mat.color.set(c)};document.querySelector('#sw').append(b)});
+try{
+const el=document.querySelector('#cube'),r=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,1.6,9);cam.lookAt(0,0,0);
+const h=.9,k=.18,q=new THREE.Shape();
+q.moveTo(-h+k,-h);q.lineTo(h-k,-h);q.quadraticCurveTo(h,-h,h,-h+k);q.lineTo(h,h-k);q.quadraticCurveTo(h,h,h-k,h);q.lineTo(-h+k,h);q.quadraticCurveTo(-h,h,-h,h-k);q.lineTo(-h,-h+k);q.quadraticCurveTo(-h,-h,-h+k,-h);
+const g=new THREE.ExtrudeGeometry(q,{depth:1.6,bevelThickness:.2,bevelSize:.1,bevelSegments:8,curveSegments:16});g.center();
+mat=new THREE.MeshPhysicalMaterial({color:themes[0][2],roughness:.28,metalness:.15,clearcoat:1,clearcoatRoughness:.15});
+const m=new THREE.Mesh(g,mat);m.castShadow=true;sc.add(m);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.25}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.9;floor.receiveShadow=true;sc.add(floor);
+sc.add(new THREE.HemisphereLight(0xffffff,0x553344,.75));
+const l=new THREE.DirectionalLight(0xffffff,.8);l.position.set(-3,6,4);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.radius=6;sc.add(l);
+let mx=0;addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function draw(t){requestAnimationFrame(draw);const w=el.clientWidth,v=el.clientHeight;if(!w)return;r.setSize(w,v,false);cam.aspect=w/v;cam.updateProjectionMatrix();
+m.rotation.y=(still?.7:t/3000||0)+mx*1.5;m.rotation.x=.25;m.position.y=still?0:Math.sin(t/900||0)*.12;r.render(sc,cam)})(0);
+}catch(e){document.querySelector('#cube').style.height='8vh'}
+</script>
+</body>
+</html>
